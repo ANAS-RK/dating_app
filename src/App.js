@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./App.css";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -12,34 +13,23 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-        {/* User */}
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile/:id" element={<Profile />} />
         <Route path="/matches" element={<Matches />} />
-        {/* Admin */}
         <Route path="/admin" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
-
-        {/* 404 */}
         <Route
           path="*"
           element={
-            <div
-              style={{
-                textAlign: "center",
-                marginTop: "100px"
-              }}
-            >
-              <h1>404</h1>
-              <h2>Page Not Found</h2>
+            <div className="text-center py-5">
+              <h1 className="display-4 fw-bold">404</h1>
+              <h2 className="h4 text-muted">Page Not Found</h2>
             </div>
           }
         />
-
       </Routes>
     </BrowserRouter>
   );

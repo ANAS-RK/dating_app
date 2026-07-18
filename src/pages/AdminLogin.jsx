@@ -3,111 +3,58 @@ import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 
 function AdminLogin() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-    const navigate = useNavigate();
+  const loginAdmin = async (e) => {
+    e.preventDefault();
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    try {
+      const res = await axios.post("http://localhost:5000/api/admin/login", {
+        email,
+        password,
+      });
 
-    const loginAdmin = async (e) => {
+      localStorage.setItem("adminToken", res.data.token);
+      alert(res.data.message);
+      navigate("/admin/dashboard");
+    } catch (err) {
+      alert(err.response?.data?.message || "Admin Login Failed");
+    }
+  };
 
-        e.preventDefault();
-
-        try {
-
-            const res = await axios.post(
-                "http://localhost:5000/api/admin/login",
-                {
-                    email,
-                    password
-                }
-            );
-
-            localStorage.setItem("adminToken", res.data.token);
-
-            alert(res.data.message);
-
-            navigate("/admin/dashboard");
-
-        } catch (err) {
-
-            alert(err.response?.data?.message || "Admin Login Failed");
-
-        }
-
-    };
-
-    return (
-
-        <div
-            style={{
-                width: "400px",
-                margin: "50px auto",
-                padding: "20px",
-                border: "1px solid #ddd",
-                borderRadius: "10px",
-                textAlign: "center",
-                boxShadow: "0 0 10px rgba(0,0,0,0.1)"
-            }}
-        >
-
-            <h1>Admin Login</h1>
-
-            <form onSubmit={loginAdmin}>
-
-                <input
-                    type="email"
-                    placeholder="Admin Email"
-                    value={email}
-                    onChange={(e)=>setEmail(e.target.value)}
-                    required
-                    style={{
-                        width:"100%",
-                        padding:"10px",
-                        marginBottom:"15px"
-                    }}
-                />
-
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e)=>setPassword(e.target.value)}
-                    required
-                    style={{
-                        width:"100%",
-                        padding:"10px",
-                        marginBottom:"15px"
-                    }}
-                />
-
-                <button
-                    type="submit"
-                    style={{
-                        width:"100%",
-                        padding:"10px",
-                        background:"#ff4d6d",
-                        color:"white",
-                        border:"none",
-                        cursor:"pointer",
-                        borderRadius:"5px"
-                    }}
-                >
-                    Login
-                </button>
-
-            </form>
-
-            <br />
-
-            <Link to="/">
-                User Login
-            </Link>
-
+  return (
+    <div className="auth-shell d-flex align-items-center justify-content-center">
+      <div className="auth-card card border-0 shadow-sm p-4 p-md-5">
+        <div className="text-center mb-4">
+          <span className="section-pill">Admin access</span>
+          <h1 className="h3 fw-bold mt-3 mb-2">Admin login</h1>
+          <p className="text-muted mb-0">Manage user accounts and moderation tools.</p>
         </div>
 
-    );
+        <form onSubmit={loginAdmin}>
+          <div className="mb-3">
+            <label className="form-label">Admin email</label>
+            <input type="email" className="form-control" placeholder="Admin Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          </div>
 
+          <div className="mb-3">
+            <label className="form-label">Password</label>
+            <input type="password" className="form-control" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          </div>
+
+          <button type="submit" className="btn btn-brand w-100">
+            Login
+          </button>
+        </form>
+
+        <div className="text-center mt-3">
+          <Link to="/">User login</Link>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default AdminLogin;
