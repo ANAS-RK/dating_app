@@ -4,13 +4,17 @@ const auth = (req, res, next) => {
 
     try {
 
-        const token = req.header("Authorization");
+        const authHeader = req.header("Authorization");
 
-        if (!token) {
+        if (!authHeader) {
             return res.status(401).json({
                 message: "Access Denied"
             });
         }
+
+        const token = authHeader.startsWith("Bearer ")
+            ? authHeader.split(" ")[1]
+            : authHeader;
 
         const verified = jwt.verify(token, "secretkey");
 
