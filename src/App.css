@@ -1,38 +1,222 @@
-.App {
+:root {
+  --primary: #ff5a7c;
+  --primary-soft: #ffd3de;
+  --primary-dark: #d02957;
+  --surface: #ffffff;
+  --surface-strong: #fdf7fb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e4e2ea;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+.page-card,
+.auth-card,
+.profile-card,
+.admin-card {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 18px 42px rgba(37, 46, 71, 0.08);
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, rgba(255, 90, 124, 0.95), rgba(255, 142, 164, 0.95));
+  color: white;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.nav-link,
+.link-button {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-button,
+.btn,
+.form-button,
+.like-button,
+.admin-button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.nav-button {
+  background: white;
+  color: var(--primary);
+}
+
+.form-card,
+.auth-card {
+  width: min(460px, calc(100% - 32px));
+  margin: 48px auto;
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: clamp(2rem, 3vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface-strong);
+}
+
+.form-button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.form-button:hover,
+.like-button:hover,
+.admin-button:hover,
+.nav-button:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.auth-footer,
+.empty-state,
+.profile-meta {
+  color: var(--muted);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.empty-state {
+  margin-top: 24px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.user-card {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(37, 46, 71, 0.08);
+  padding: 22px;
+  text-align: center;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.user-card img {
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.user-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.user-card p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+.profile-card img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 24px;
+}
+
+.profile-actions {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.like-button {
+  background: #ff4d6d;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.admin-button {
+  background: #3b82f6;
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  min-width: 760px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+.admin-table th {
+  background: #fbf5f9;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  to {
-    transform: rotate(360deg);
+
+  .profile-actions {
+    flex-direction: column;
   }
 }
